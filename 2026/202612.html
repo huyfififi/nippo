@@ -6,8 +6,63 @@
 <ul>
 <li>Monte Carlo Simulation</li>
 <li>401(k)</li>
+<li>FSA in JustWorks (20261205)</li>
 </ul>
-<h1 id="section">20261202</h1>
+<h1 id="section">20261204</h1>
+<ul>
+<li>work</li>
+<li>push ups</li>
+</ul>
+<h1 id="section-1">20261203</h1>
+<p>ate too much. affected my mental health</p>
+<ul>
+<li>work</li>
+<li>Speak</li>
+<li>LeetCode
+<ul>
+<li>16. 3Sum Closest</li>
+<li>15. 3Sum</li>
+<li>542. 01 Matrix</li>
+</ul></li>
+<li>walking</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode py"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same row and col will be added at most 4 times (per step), so simply using list instead of set may be faster</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># -&gt; actually list is fater on LeetCode. But I will leave this solution here for future reference</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Solution:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> updateMatrix(<span class="va">self</span>, mat: <span class="bu">list</span>[<span class="bu">list</span>[<span class="bu">int</span>]]) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">list</span>[<span class="bu">int</span>]]:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        num_rows <span class="op">=</span> <span class="bu">len</span>(mat)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        num_cols <span class="op">=</span> <span class="bu">len</span>(mat[<span class="dv">0</span>])</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        distances <span class="op">=</span> [[<span class="bu">float</span>(<span class="st">&quot;inf&quot;</span>)] <span class="op">*</span> num_cols <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(num_rows)]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        distance <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        frontier <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> row <span class="kw">in</span> <span class="bu">range</span>(num_rows):</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> col <span class="kw">in</span> <span class="bu">range</span>(num_cols):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> mat[row][col] <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>                    frontier.add((row, col))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> frontier:</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>            next_frontier <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> row, col <span class="kw">in</span> frontier:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="kw">not</span> (<span class="dv">0</span> <span class="op">&lt;=</span> row <span class="op">&lt;</span> num_rows <span class="kw">and</span> <span class="dv">0</span> <span class="op">&lt;=</span> col <span class="op">&lt;</span> num_cols):</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">continue</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="kw">not</span> math.isinf(distances[row][col]):</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">continue</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>                distances[row][col] <span class="op">=</span> distance</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>                next_frontier.add((row <span class="op">+</span> <span class="dv">1</span>, col))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>                next_frontier.add((row <span class="op">-</span> <span class="dv">1</span>, col))</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>                next_frontier.add((row, col <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>                next_frontier.add((row, col <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>            frontier <span class="op">=</span> next_frontier</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>            distance <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> distances</span></code></pre></div>
+<h1 id="section-2">20261202</h1>
 <p>フルーツとかモリモリ食べてから長距離散歩に出たらうんこ漏らした。セブンイレブンがトイレ貸してくれんかった。ムカついたが、うんこ漏らしたらもう全ての障害が些細なもののように思える。</p>
 <ul>
 <li>work (hard)</li>
@@ -15,7 +70,7 @@
 <li>Speak</li>
 <li>run &amp; walk</li>
 </ul>
-<h1 id="section-1">20261201</h1>
+<h1 id="section-3">20261201</h1>
 <ul>
 <li>Speak</li>
 <li>LeetCode
