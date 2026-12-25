@@ -115,6 +115,7 @@
 - [Hiroto-Iizuka - 102. Binary Tree Level Order Traversal](https://github.com/Hiroto-Iizuka/coding_practice/pull/26)
 - [Hiroto-Iizuka - 112. Path Sum](https://github.com/Hiroto-Iizuka/coding_practice/pull/25)
 - [Hiroto-Iizuka - 62. Unique Paths](https://github.com/Hiroto-Iizuka/coding_practice/pull/33)
+- [inutoumi - 83. Remove Duplicates from Sorted List](https://github.com/inutoumi/inutoumi-practice/pull/8)
 - [irohafternoon - 20. Valid Parentheses](https://github.com/irohafternoon/LeetCode/pull/8)
 - [irohafternoon - 1. Two Sum](https://github.com/irohafternoon/LeetCode/pull/13)
 - [irohafternoon - 200. Number of Islands](https://github.com/irohafternoon/LeetCode/pull/19)
