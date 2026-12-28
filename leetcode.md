@@ -242,6 +242,7 @@
 - [tom4649 - 139. Word Break](https://github.com/tom4649/Coding/pull/37)
 - [tom4649 - 322. Coin Change](https://github.com/tom4649/Coding/pull/38)
 - [TORUS0818 - 3. Longest Substring Without Repeating Characters](https://github.com/TORUS0818/leetcode/pull/50)
+- [TrsmYsk - 1. Two Sum](https://github.com/TrsmYsk/leetcode/pull/13)
 - [tshimosake - 98. Validate Binary Search Tree](https://github.com/tshimosake/arai60/pull/18)
 	- BST in-order traversal -> ascending (or correctly ordered) numbers
 - [xbam326 - 98. Validate Binary Search Tree](https://github.com/xbam326/leetcode/pull/30)
