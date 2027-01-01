@@ -6,6 +6,10 @@
 - [subscriptions](subscriptions.html)
 - [leetcode](leetcode.html)
 
+# 2027
+
+- [202701](./2027/202701.html)
+
 # 2026
 
 - [202612](./2026/202612.html)
